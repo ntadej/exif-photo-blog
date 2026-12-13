@@ -11,6 +11,7 @@ import {
   PAGE_SCRIPT_URLS,
   VERCEL_GIT_COMMIT_SHA_SHORT,
   DEBUG_OUTPUTS_ENABLED,
+  IS_VERCEL_DEPLOYMENT,
 } from '@/app/config';
 import StateProviders from '@/app/StateProviders';
 import ToasterWithThemes from '@/toast/ToasterWithThemes';
@@ -135,8 +136,11 @@ export default function RootLayout({
             <Footer />
           </div>
           <CommandK />
-          <Analytics debug={false} />
-          <SpeedInsights debug={false} />
+          {/* their scripts are only served on Vercel */}
+          {IS_VERCEL_DEPLOYMENT && <>
+            <Analytics debug={false} />
+            <SpeedInsights debug={false} />
+          </>}
           <PhotoEscapeHandler />
           <ToasterWithThemes />
         </StateProviders>

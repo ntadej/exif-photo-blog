@@ -75,6 +75,8 @@ const IMAGE_QUALITY =
     : 75;
 
 const nextConfig: NextConfig = {
+  // self-contained server for the Docker image
+  output: 'standalone',
   images: {
     imageSizes: [100, 200],
     qualities: [75, IMAGE_QUALITY],
